@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Champion Survey</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background: white;
+        border: 2px solid #000;
+        padding: 20px;
+        width: 500px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .row label {
+        width: 150px;
+        font-weight: bold;
+      }
+      .row input,
+      .row select {
+        flex: 1;
+        padding: 6px;
+        border: 1px solid #000;
+      }
+      .comment {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 12px;
+      }
+      .comment label {
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      textarea {
+        padding: 6px;
+        border: 1px solid #000;
+        resize: vertical;
+      }
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .submit {
+        background: #4da3af;
+        color: #fff;
+        padding: 6px 14px;
+        border: none;
+        box-shadow: 2px 2px #000;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <form action="/result" method="POST">
+        <div class="row">
+          <label>Your Name</label>
+          <input type="text" name="name" required />
+        </div>
+
+        <div class="row">
+          <label>Dojo Location</label>
+          <select name="dojo_location">
+            <option>San Jose</option>
+            <option>Seattle</option>
+            <option>Dallas</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label>Favorite Language</label>
+          <select name="language" >
+            <option>Python</option>
+            <option>Java</option>
+            <option>C++</option>
+          </select>
+        </div>
+
+        <div class="comment">
+          <label>Comment (optional)</label>
+          <textarea name="comment" rows="4"></textarea>
+        </div>
+
+        <div class="actions">
+           <input type="submit" value="Submit Survey" class="submit">
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
